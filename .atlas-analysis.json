@@ -1,0 +1,96 @@
+{
+  "projectType": "general",
+  "projectName": "Pyroblocks",
+  "projectDescription": "A Rocket League Esports analytics and journalism site featuring the RAE (Region-Adjusted Elo) Ratings system, live team rankings, event simulations, and match prediction articles.",
+  "theme": "willow",
+  "primaryColor": "#45b8e4",
+  "lightColor": null,
+  "darkColor": "#161616",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Overview",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": ["introduction", "about"]
+          },
+          {
+            "group": "RAE Ratings",
+            "pages": [
+              "rae/overview",
+              "rae/methodology",
+              "rae/region-ratings",
+              "rae/event-simulations"
+            ]
+          },
+          {
+            "group": "Projects",
+            "pages": [
+              "projects/rae-rankings",
+              "projects/rae-matchup-maker",
+              "projects/spreadsheets"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Articles",
+        "groups": [
+          {
+            "group": "2026 Season",
+            "pages": [
+              "articles/rae-2026-paris-open-6-p2",
+              "articles/rae-2026-paris-open-6-p1",
+              "articles/rae-2026-boston-major-predictions",
+              "articles/rae-2026-boston-open-3-p2",
+              "articles/rae-2026-boston-open-3-p1",
+              "articles/rae-2026-kickoff-predictions"
+            ]
+          },
+          {
+            "group": "2025 Season",
+            "pages": [
+              "articles/rae-2025-worlds-predictions",
+              "articles/rae-2025-lcq-predictions",
+              "articles/raleigh-major-predictions",
+              "articles/rae-raleigh-open-6",
+              "articles/birmingham-major-predictions",
+              "articles/rae-birmingham-open-3"
+            ]
+          },
+          {
+            "group": "Editorial",
+            "pages": [
+              "articles/esportswashing"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "RAE (Region-Adjusted Elo) Ratings — a custom Elo-based system for ranking RLCS teams globally",
+    "Live RAE Rankings table with all active RLCS teams across all regions",
+    "RAE Matchup Maker — interactive tool for generating head-to-head win probability predictions",
+    "Event simulation engine running 1,000,000 Monte Carlo simulations for qualification odds",
+    "Region ratings that track cross-region performance over time",
+    "RAE Spreadsheets covering RLCS seasons from 2021-22 through 2026",
+    "Tournament event hubs for majors and world championships",
+    "Match prediction articles and major preview coverage"
+  ],
+  "publicApiSurface": [
+    "RAE Rankings page (/projects/rae-rankings)",
+    "RAE Matchup Maker (/projects/rae-matchup-maker)",
+    "RAE Spreadsheet — RLCS 2026",
+    "RAE Spreadsheet — RLCS 2025",
+    "RAE Spreadsheet — RLCS 2024",
+    "RAE Spreadsheet — RLCS 22-23",
+    "RAE Spreadsheet — RLCS 21-22",
+    "Event Hub — 2025 Worlds",
+    "Event Hub — Raleigh Major",
+    "Event Hub — Boston Major",
+    "Event Hub — Birmingham Major",
+    "RAE Ratings Methodology article"
+  ]
+}

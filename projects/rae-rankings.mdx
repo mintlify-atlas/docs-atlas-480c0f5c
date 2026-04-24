@@ -1,0 +1,37 @@
+---
+title: 'RLCS RAE Rankings — Global Team Power Rankings'
+description: 'An interactive bar chart ranking all active RLCS teams worldwide by RAE Rating, covering NA, EU, SAM, MENA, OCE, APAC, and SSA. Updated after each event.'
+---
+
+The [RAE Rankings](https://pyroblocks.github.io/projects/rae-rankings) page displays every active RLCS team globally, sorted from highest to lowest RAE Rating. All seven regions are represented in a single unified list — NA, EU, SAM, MENA, OCE, APAC, and SSA — so you can compare teams across regions at a glance. Each entry shows the team's rank number, logo, name, and their current RAE Rating visualized as a horizontal bar.
+
+## Reading the bar chart
+
+Each team's row contains two layered rectangles. The full-width dark bar represents the maximum possible rating extent, giving you a consistent visual scale. The colored foreground bar extends proportionally to that team's RAE Rating — the longer the bar, the higher the rating. Because the scale is anchored to the highest-rated team in the current rankings, bar length directly reflects a team's strength relative to the field.
+
+The color of each bar indicates where the team falls in the overall distribution. Higher-rated teams toward the top of the chart display in warmer, more saturated tones, while lower-rated teams shade toward cooler or more muted colors, making it easy to spot tiers at a glance.
+
+<Tip>
+  Click on any rating bar to toggle between showing the raw RAE rating number and relative percentage.
+</Tip>
+
+<Note>
+  Rankings are updated manually after each RLCS event concludes.
+</Note>
+
+## What the ratings mean
+
+RAE Ratings are Elo-based values calibrated so that the difference between two teams' ratings directly determines their predicted win probabilities. The absolute value of a rating matters less than the gap between two teams. A 100-point rating advantage translates to roughly a 57.6% chance of winning a Bo1 and about a 64% chance of winning a Bo5 — refer to the methodology page for the full probability table.
+
+Because ratings are updated manually after each event, the rankings reflect the most recent completed event's final results. Teams that have not competed in recent events may appear lower than their current form suggests, as their rating will have been updated to account for missed events.
+
+## Explore further
+
+<CardGroup cols={2}>
+  <Card title="RAE methodology" icon="book-open" href="/rae/methodology">
+    Understand how RAE Ratings are calculated, how regions are adjusted, and what drives rating changes after each match.
+  </Card>
+  <Card title="RAE Matchup Maker" icon="sliders" href="/projects/rae-matchup-maker">
+    Select any two RLCS teams and get predicted win probabilities across Bo1, Bo3, Bo5, and Bo7 series formats.
+  </Card>
+</CardGroup>

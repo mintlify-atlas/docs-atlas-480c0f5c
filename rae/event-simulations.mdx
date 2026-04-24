@@ -1,0 +1,100 @@
+---
+title: 'RAE Event Simulations and Excitement Index'
+description: 'How RAE runs 1,000,000 Monte Carlo simulations to generate RLCS qualification odds, and how the Excitement Index scores every match 0–10.'
+---
+
+The RAE simulation engine runs large-scale Monte Carlo simulations of RLCS events to estimate how often each team qualifies, advances, or wins under the current rating snapshot. Simulations are not live — they run through a proprietary Python script and are manually updated on the site — but the volume of iterations makes the output statistically stable.
+
+---
+
+## Monte Carlo simulations
+
+Each simulation runs **1,000,000 independent trials** of the full event bracket. In each trial, every match outcome is sampled probabilistically using the RAE win probabilities for the two teams playing. Because RLCS brackets can produce over 500 million distinct outcomes for a single online regional, the simulation approach is the only practical way to estimate the full distribution.
+
+The margin of error for any reported percentage is estimated at **0.5% or lower**. Percentages near 50% carry more variance than those near 0% or 100%. Some mid-day updates use a reduced run of 100,000 simulations.
+
+### Bo5-to-Bo1 odds conversion
+
+Simulations use Bo1 (single-game) win probabilities as the fundamental unit, since each game within a series is simulated individually. The conversion from Bo5 odds to Bo1 odds uses the same polynomial relationship described in the methodology:
+
+```
+P_Bo5 = 6 * P_Bo1^5 - 15 * P_Bo1^4 + 10 * P_Bo1^3
+```
+
+Since this cannot be analytically inverted, the simulation code solves for Bo1 odds **graphically** (numerical root-finding) at runtime. The spreadsheet and matchup maker tool use precomputed lookup tables (10,000 and 100,000 values respectively) for the same inversion.
+
+Team ratings are typically rounded to the nearest integer as they are entered manually into the simulation script.
+
+---
+
+## Major qualification odds
+
+When generating qualification odds for a Major or other event with explicit qualification spots, the simulation script counts the top N teams (where N is the number of spots available for that region) as qualified in each trial.
+
+### Tiebreaker handling
+
+Tiebreakers are handled explicitly within the simulation:
+
+- The script models all tiebreaker scenarios involving **up to 6 teams competing for up to 5 spots**, following the official RLCS rulebook.
+- When a tiebreaker involves more teams than the script can fully model, the tied group is truncated to the highest-rated teams within the limit. This approximation affects so few simulations that the impact on reported percentages is marginal.
+
+---
+
+## Excitement Index
+
+Every match in a simulated or live event receives an Excitement Index score. The index ranges from **0 to 10** and is the average of two sub-scores: Match Quality and Match Closeness.
+
+### Match Quality
+
+Match Quality measures how high-caliber both teams are relative to the rest of the field. It is defined as:
+
+```
+Q = 10 * (H(R1, R2) - H_min) / (H_max - H_min)
+```
+
+Where `H` is the harmonic mean function (equivalent to the power mean M at p = −1):
+
+```
+H(R1, R2) = 2 * R1 * R2 / (R1 + R2)
+```
+
+- `H_min` is the harmonic mean of the worst-rated matchup possible in the event
+- `H_max` is the harmonic mean of the best possible matchup (the two highest-rated teams)
+
+A score of 10 means both teams in this match are the two strongest in the event. A score of 0 means this is the lowest-quality matchup the event could produce. The harmonic mean is used rather than the arithmetic mean because it weighs down matchups where one team is significantly weaker — a 1900 vs 1000 match scores lower than a 1450 vs 1450 match even if both pairs share the same sum.
+
+### Match Closeness
+
+Match Closeness measures how competitive the matchup is expected to be:
+
+```
+C = 20 * (0.5 - |0.5 - P|)
+```
+
+Where `P` is the RAE Bo5 win probability for either team in the matchup.
+
+This formula maps win probability to a 0–10 scale:
+- When P = 0.5 (exact 50/50), C = 10 — maximum closeness
+- When P = 0 or P = 1 (certain outcome), C = 0 — minimum closeness
+- The scale is linear between those extremes
+
+### Combined Excitement Index
+
+```
+Excitement Index = (Q + C) / 2
+```
+
+A match between two top-10 teams that is expected to be a coin flip scores close to 10. A match between the first and last seed in an event scores close to 0.
+
+---
+
+## Tools
+
+<CardGroup cols={2}>
+  <Card title="Live RAE rankings" href="/projects/rae-rankings">
+    Current team ratings and region ratings updated after each event.
+  </Card>
+  <Card title="RAE matchup maker" href="/projects/rae-matchup-maker">
+    Calculate head-to-head win probabilities for any two RLCS teams across all series formats.
+  </Card>
+</CardGroup>

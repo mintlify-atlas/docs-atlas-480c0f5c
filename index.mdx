@@ -1,97 +1,57 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Pyroblocks: RLCS Analytics and Match Predictions"
+description: "Home of the RAE Ratings system — Region-Adjusted Elo rankings, match predictions, event simulations, and esports journalism for Rocket League."
 ---
 
-## Setting up
+Pyroblocks is an RLCS analytics and journalism hub built around the **RAE (Region-Adjusted Elo) Ratings** system — a custom Elo-based model that ranks every active Rocket League Championship Series team globally, accounting for regional strength differences to produce meaningful cross-region comparisons.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="RAE Rankings" icon="trophy" href="/projects/rae-rankings">
+    View the live global rankings of all active RLCS teams, updated after every event.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="RAE Matchup Maker" icon="bolt" href="/projects/rae-matchup-maker">
+    Build hypothetical matchups and get win probability predictions for any two RLCS teams.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="RAE Ratings methodology" icon="calculator" href="/rae/methodology">
+    Deep dive into the Elo model, K-scores, result scoring, and roster move handling.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="RAE Spreadsheets" icon="table" href="/projects/spreadsheets">
+    Access season-by-season RAE data spreadsheets from RLCS 2021-22 through 2026.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## Explore the RAE system
 
-Everything you need to create world-class documentation.
+The RAE model powers all predictions and rankings on this site. Understanding how it works helps you interpret the numbers.
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
+<CardGroup cols={2}>
+  <Card title="RAE overview" icon="chart-line" href="/rae/overview">
+    What the RAE system is, what it tracks, and how it fits into RLCS coverage.
   </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
+  <Card title="Region ratings" icon="globe" href="/rae/region-ratings">
+    How cross-region strength is tracked and applied to team ratings after international LANs.
   </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
+  <Card title="Event simulations" icon="dice" href="/rae/event-simulations">
+    How 1,000,000 Monte Carlo simulations generate qualification odds for every event.
   </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
+  <Card title="About Pyroblocks" icon="user" href="/about">
+    Who is behind the site, the tools, and the coverage.
   </Card>
-</Columns>
+</CardGroup>
 
-## Need inspiration?
+## Latest articles
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<CardGroup cols={2}>
+  <Card title="RAE Paris Open 6 Preview: EU, SAM, APAC" icon="newspaper" href="/articles/rae-2026-paris-open-6-p2">
+    Who will secure the final tickets to the Paris Major? — April 22, 2026
+  </Card>
+  <Card title="RAE Paris Open 6 Preview: NA, MENA, OCE, SSA" icon="newspaper" href="/articles/rae-2026-paris-open-6-p1">
+    Who will advance to the most important major in RLCS history? — April 15, 2026
+  </Card>
+  <Card title="RAE 2026 Boston Major Predictions" icon="newspaper" href="/articles/rae-2026-boston-major-predictions">
+    Who will come out on top in Boston? — February 14, 2026
+  </Card>
+  <Card title="Esportswashing: The Cost of Doing Business" icon="pen-nib" href="/articles/esportswashing">
+    Saudi Arabia is coming to esports' rescue. What price will the industry pay? — May 9, 2024
+  </Card>
+</CardGroup>

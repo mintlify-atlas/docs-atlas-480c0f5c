@@ -1,0 +1,37 @@
+---
+title: 'RAE Ratings: RLCS Power Rankings Overview'
+description: 'RAE Ratings is a region-adjusted Elo system ranking all RLCS teams globally, using calibrated region ratings to enable cross-regional comparisons.'
+---
+
+RAE Ratings (Region-Adjusted Elo) is a quantitative ranking system for professional Rocket League teams competing in the RLCS. It assigns each team a numerical rating intended to represent their hidden "true strength" — the underlying skill level that their match results collectively point toward — and updates those ratings after every series. The goal is to produce the most accurate possible estimates of how any two teams would perform against each other, whether they play in the same region every week or only meet at a World Championship.
+
+## What makes RAE different
+
+Most simple power rankings treat every match result the same regardless of where it was played or who else competed in that event. RAE takes a different approach by maintaining separate **region ratings** alongside team ratings. When a North American team beats a South American team at a LAN, the result updates both the team ratings and the ratings of those regions — and then propagates that update to every other team in those regions that did not participate. This cross-region calibration is what allows RAE to rank teams from NA, EU, SAM, MENA, OCE, APAC, and SSA on a single shared scale.
+
+The system is also explicit about the uncertainty and deflation inherent in a team-based Elo model. Teams that miss an online Top 16 are penalized. New players enter at their region's floor rating. Roster moves are handled through arithmetic means of player ratings. None of this is theoretically perfect, but the methodology is documented and frozen at the end of each season so that historical ratings remain stable.
+
+## History
+
+RAE Ratings began as a personal spreadsheet in 2022 — a rough attempt to compare RLCS teams numerically. Since then it has been progressively redesigned: systematic region ratings were added in 2024, the preseason formula was revised in 2025 to prevent minor-region deflation, and K-Score tables have been iterated on many times. The current methodology reflects RLCS 2026 v1.1.
+
+<Note>
+  Not affiliated with Epic Games, Psyonix, BLAST, or Rocket League.
+</Note>
+
+## Explore the system
+
+<CardGroup cols={2}>
+  <Card title="Methodology" href="/rae/methodology">
+    Win probability formulas, rating change calculations, K-Scores, roster move handling, and preseason adjustments.
+  </Card>
+  <Card title="Region ratings" href="/rae/region-ratings">
+    How region-level Elo ratings are initialized, updated from international match results, and used to adjust team ratings.
+  </Card>
+  <Card title="Event simulations" href="/rae/event-simulations">
+    How 1,000,000 Monte Carlo simulations generate qualification odds and the Excitement Index for every match.
+  </Card>
+  <Card title="Live RAE rankings" href="/projects/rae-rankings">
+    The current RAE ratings for all tracked RLCS teams, updated after each event.
+  </Card>
+</CardGroup>

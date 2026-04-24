@@ -1,0 +1,121 @@
+---
+title: 'RAE Region Ratings: Cross-Region Calibration System'
+description: 'How RAE Ratings tracks and updates region-level Elo scores to calibrate team ratings across NA, EU, SAM, MENA, OCE, APAC, and SSA on one scale.'
+---
+
+Region ratings are a separate layer of Elo scores maintained alongside team ratings. Because RLCS regions play most of their matches domestically and only meet at international LANs, a direct head-to-head record is insufficient to rank NA and EU teams against SAM or APAC teams. Region ratings solve this by treating each international series as a match between regions — updating both the participating teams and the broader regional baselines — so that a team's RAE rating reflects how strong their region is internationally, not just how well they do at home.
+
+Region ratings draw on all international match data starting from the 2021-22 Fall Major and update live as LANs occur.
+
+---
+
+## Initial region ratings
+
+Before any international data was incorporated, region ratings were set manually based on prior performance history:
+
+| Region                    | Initial rating |
+|:--------------------------|:--------------:|
+| North America             | 1500           |
+| Europe                    | 1500           |
+| South America             | 1400           |
+| Middle East & North Africa| 1400           |
+| Oceania                   | 1400           |
+| Asia-Pacific              | 1100           |
+| Sub-Saharan Africa        | 1000           |
+
+NA and EU began at the same level reflecting their historically close competition. SAM, MENA, and OCE started 100 points lower, while APAC and SSA began significantly below given their limited international results at the time.
+
+---
+
+## Pre-2024 seeding-based system
+
+<AccordionGroup>
+  <Accordion title="Why a seeding-based approach was used">
+    RAE team ratings for RLCS 2021-22 and 2022-23 are not robust enough to use directly as inputs to the region rating model. Relying on those ratings would produce noisy or misleading region adjustments. Instead, each region's contribution to a match is approximated using only the region's current rating and the seed of the team representing it.
+  </Accordion>
+
+  <Accordion title="Effective rating formula">
+    For each international match before RLCS 2024, a region's **effective rating** is calculated as:
+
+    ```
+    R_E = R - 55 * (S - 1)
+    ```
+
+    Where:
+    - `R` is the region's current rating
+    - `S` is the seed of the team playing (1 = top seed, 2 = second seed, etc.)
+
+    A top seed (S = 1) contributes the region's full rating. Each seed below that reduces the effective rating by 55 points. So if a region rated 1500 sends its fourth seed, the effective rating for that match is 1500 − 55 × 3 = 1335.
+
+    This effective rating is then used in the standard Elo win probability formula, and the resulting ΔR is applied to the region's rating.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## 2024+ team-rating-based system
+
+Starting with RLCS 2024, the effective rating of a region in any international match is simply the **actual RAE team rating** of the team playing. There is no seeding adjustment — team ratings are considered mature enough at this point to serve as the direct signal for regional updates.
+
+Like preseason team ratings, the team ratings used as inputs for region rating updates are frozen at the end of each season. This means methodological changes made after a season ends do not retroactively alter historical region rating trajectories.
+
+---
+
+## Updating region ratings
+
+The same ΔR formula used for team ratings applies to region ratings:
+
+```
+ΔR = K * (ResultScore - P_Bo5)
+```
+
+<AccordionGroup>
+  <Accordion title="Region ResultScore table">
+    Region ratings do not experience deflation the way team ratings do, so their ResultScore table is modified — sweep bonuses above 1.0 are removed and zero is used for 0-win outcomes:
+
+    | Series result | Region ResultScore |
+    |:-------------:|:-----------------:|
+    | 4-0           | 1.000             |
+    | 3-0           | 1.000             |
+    | 4-1           | 0.867             |
+    | 3-1           | 0.833             |
+    | 4-2           | 0.778             |
+    | 3-2           | 0.733             |
+    | 4-3           | 0.714             |
+    | 3-4           | 0.286             |
+    | 2-3           | 0.267             |
+    | 2-4           | 0.222             |
+    | 1-3           | 0.167             |
+    | 1-4           | 0.133             |
+    | 0-3           | 0.000             |
+    | 0-4           | 0.000             |
+  </Accordion>
+
+  <Accordion title="K-Score for region ratings">
+    The K-Score applied to region rating updates is **25.0** — significantly lower than the 67.5 used for team ratings at LAN events. The lower K-Score prevents one team's exceptional performance from dramatically swinging an entire region's standing after a single event.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Effect on team ratings
+
+Region rating changes propagate to team ratings after every LAN event:
+
+- **Teams not participating at the LAN**: Their rating shifts by the full amount of their region's rating change.
+
+  ```
+  R_final = R_initial + (RR_final - RR_initial)
+  ```
+
+- **Teams participating at the LAN**: They are only affected by half the region's rating change, since their own match results already partially reflect the cross-region signal.
+
+This means that a major region like NA or EU winning a World Championship propagates a positive adjustment to every domestic team — even those that stayed home — because their region's strength estimate has risen.
+
+---
+
+## Cross-region transfers
+
+A team or player is considered part of the region in which they **most recently played an RLCS event**. If a team moves from one region to another mid-season, their subsequent region adjustments are applied relative to their new region.
+
+For example, after Synergy moved to MENA for the LCQ during RLCS 2025, they were treated as a MENA team when calculating their rating adjustment following the World Championship.

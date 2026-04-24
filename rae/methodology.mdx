@@ -1,0 +1,186 @@
+---
+title: 'RAE Ratings Methodology: Formulas and Calculations'
+description: 'Complete technical reference for how RAE Ratings calculates win probabilities, rating changes, K-Scores, roster moves, and preseason adjustments.'
+---
+
+This page documents the full methodology behind the RAE Ratings model: how win probabilities are derived, how ratings change after each series, how teams missing the Top 16 are handled, and how roster moves are incorporated. The system is based on the Bradley-Terry model (commonly called Elo), updated with RLCS-specific adjustments for series margins, event weight, and roster composition.
+
+<Tip>
+  See the numbers in practice on the [live RAE rankings](/projects/rae-rankings).
+</Tip>
+
+## Match predictions
+
+At its core, the RAE win probability formula treats the Bo5 series as the fundamental unit. Given pregame ratings for Team A (R_A) and Team B (R_B), the probability that Team A wins the series is:
+
+```
+PW_A = 1 / (10^((R_B - R_A) / 400) + 1)
+```
+
+This is the **Bo5 win probability**. To extend predictions to other series lengths, the model first solves for the underlying Bo1 (single-game) win probability, then recombines it:
+
+```
+P_Bo5 = 6 * P_Bo1^5 - 15 * P_Bo1^4 + 10 * P_Bo1^3
+```
+
+No closed-form inverse exists for this polynomial, so the Bo5-to-Bo1 conversion is solved graphically in the simulation code and via a precomputed lookup table (10,000 values) on the spreadsheet and 100,000 values on the matchup maker tool.
+
+### Win probability by rating difference
+
+| Rating difference | Bo1 WP | Bo5 WP | Bo7 WP |
+|:-----------------:|:------:|:------:|:------:|
+| 50                | 53.8%  | 57.1%  | 58.1%  |
+| 100               | 57.6%  | 64.0%  | 66.2%  |
+| 200               | 64.7%  | 76.0%  | 79.4%  |
+| 300               | 70.9%  | 84.9%  | 88.6%  |
+| 400               | 76.2%  | 90.9%  | 94.0%  |
+
+Note that win probabilities are driven entirely by the **difference** in ratings, not their absolute values. Bo5 and Bo7 formats amplify the edge of the stronger team compared to a single game.
+
+---
+
+## Rating changes
+
+After each series, both teams' ratings are updated using:
+
+```
+ΔR = K * (ResultScore - P_Bo5)
+```
+
+Where `ResultScore` reflects the margin of the series result, `P_Bo5` is the pre-match win probability, and `K` is the K-Score for that event. In a standard Elo system the net rating transfer between two teams is zero; in RAE, the net gain per match is approximately 3.5 points due to the deflation mechanics described below.
+
+### ResultScore table
+
+| Series result | ResultScore |
+|:-------------:|:-----------:|
+| 4-0           | 1.025       |
+| 3-0           | 1.025       |
+| 4-1           | 0.892       |
+| 3-1           | 0.858       |
+| 4-2           | 0.803       |
+| 3-2           | 0.758       |
+| 4-3           | 0.739       |
+| 3-4           | 0.311       |
+| 2-3           | 0.292       |
+| 2-4           | 0.247       |
+| 1-3           | 0.192       |
+| 1-4           | 0.158       |
+| 0-3           | 0.025       |
+| 0-4           | 0.025       |
+| DNP*          | 0.000       |
+
+*DNP (Did Not Play) is used only for teams eliminated before Top 32.
+
+The ResultScore values are calibrated to balance rewarding an outright series win against rewarding a dominant margin. Sweeps (3-0 / 4-0) receive a slight bonus above 1.0 to introduce mild inflation that counteracts systemic deflation elsewhere in the model.
+
+### K-Score table
+
+The K-Score determines how much any individual match moves team ratings. Higher K-Scores mean more reactive ratings.
+
+| Event          | K-Score |
+|:---------------|:-------:|
+| Open #1        | 70.0    |
+| Kickoff LAN    | 70.0    |
+| Open #2        | 62.5    |
+| Open #3        | 55.0    |
+| Major #1       | 67.5    |
+| Open #4        | 65.0    |
+| Open #5        | 57.5    |
+| Open #6        | 50.0    |
+| Major #2       | 65.0    |
+| LCQ            | 60.0    |
+| EWC            | 60.0    |
+| Worlds         | 67.5    |
+| Region ratings | 25.0    |
+
+*Last updated February 8, 2026 (v1.1)*
+
+LAN events receive elevated K-Scores because they provide rare cross-region data. The region ratings K-Score (25.0) is intentionally lower than any team K-Score to prevent a single team's strong event from overadjusting an entire region's rating. K-Score values decrease later in the split (Open #3 → Open #6) to reduce reactivity as more data has accumulated.
+
+---
+
+## Pre-Top 16 handling
+
+RAE only tracks matches in the **Top 16 (main event)** of RLCS Opens and LCQs, all LAN tiebreakers, and all matches at RLCS LANs and EWC. Teams that miss the Top 16 receive a rating adjustment based on how they exited:
+
+- **Eliminated 17th–32nd (Swiss stage):** Simulated loss to the region's Non-Qualifying Team using a ResultScore equal to their Swiss record. Rating cannot drop below the Non-Qualifying Team's rating.
+- **Eliminated before Top 32:** Simulated loss to the Non-Qualifying Team using the DNP ResultScore (0.000). Rating cannot drop below the Non-Qualifying Team's rating.
+- **Did not register or forfeited all matches:** No rating change.
+
+This mechanism is a major source of ratings deflation in the system — teams drop without another team gaining those points. The slight inflation built into the ResultScore table for wins (1.025 for sweeps) exists partly to counteract this.
+
+### Non-Qualifying Teams
+
+Each region maintains a **Non-Qualifying Team** — a virtual team representing the estimated rating of a bubble team in that region (roughly Top 24–32 level). Non-Qualifying Teams serve two roles:
+
+1. **Rating floor**: No team or player in a region can fall below the Non-Qualifying Team's rating.
+2. **Deflation anchor**: Each Non-Qualifying Team receives a single simulated 1-3 loss to itself every online event, dropping approximately 17 points per event. This is a controlled deflation source that was larger in earlier seasons (28 points per event in 2024–2025).
+
+When a player makes their first RLCS event, their starting rating is set to their region's Non-Qualifying Team rating.
+
+---
+
+## Roster moves
+
+RAE does not track individual player ratings — it operates entirely at the team level. This is the system's primary limitation and the area where it is weakest. The following rules approximate how roster changes affect team ratings.
+
+<AccordionGroup>
+  <Accordion title="Calculating player ratings for new rosters">
+    When a transfer occurs outside of the Split 1–2 transfer window, the new team's rating is the **arithmetic mean** of the most recent team rating of each of the three players:
+
+    ```
+    R_team = (R_P1 + R_P2 + R_P3) / 3
+    ```
+
+    If a player has not previously reached an RLCS Top 16, their regional Non-Qualifying Team rating is used in place of a personal rating.
+
+    In cases where this formula would produce a clearly inaccurate result — such as a player who recently had very different teammates or has not played RLCS in a long time — a weighted average between the player's previous team rating and the regional Non-Qualifying Team rating is used, with the weighting set on a case-by-case basis.
+
+    In rare cases (typically a bubble player from a major region performing well in a minor region), a player's contribution to the new team rating may be set manually.
+  </Accordion>
+
+  <Accordion title="Transfer window ratings (Split 1 → Split 2)">
+    For legal single-player transfers made during the Split 1–2 transfer window, the new team's rating moves only **halfway** toward what the arithmetic mean formula would produce:
+
+    ```
+    R_new = R_old + 0.5 * (R_calculated - R_old)
+    ```
+
+    This creates more stability for top teams picking up a strong player from a weaker team, which tends to mirror actual early-Split-2 results. It is acknowledged as imperfect methodology that stems from the absence of true player-level ratings.
+  </Accordion>
+
+  <Accordion title="Substitutes">
+    When a player substitutes for a regular starter in a single event or match, the team's rating for that event is calculated using the arithmetic mean of the two starters' and the substitute's ratings. After each match, the rating change is applied with **2/3 weighting** to the starting (non-substitute) roster. The inactive starter's rating contribution is effectively frozen for the duration of the substitution.
+  </Accordion>
+
+  <Accordion title="Preseason ratings">
+    At the start of each season, team ratings are shifted toward their region rating to counteract accumulated deflation and compress intra-region spread. This allows rapid early-season rankings adjustment — useful because teams are genuinely harder to rate accurately after an offseason.
+
+    The formula uses generalized means (power means):
+
+    ```
+    R_Preseason = M(p=1)(  M(p=1.5)(R_P1, R_P2, R_P3, R_Region),
+                             M(p=1)(R_P1, R_P2, R_P3)  )
+    ```
+
+    Where:
+    - M(p=1) is a standard arithmetic mean
+    - M(p=1.5) is a power mean with exponent 1.5, which biases slightly toward the higher values in the set
+
+    The power mean in the inner term pulls lower-rated players' contributions toward the region rating without dragging down the top teams as aggressively. This corrects a known issue from RLCS 2024 and 2025 where strong minor-region teams like FURIA (SAM) and Falcons (MENA) were underrated at season start.
+
+    Once a season ends, its methodology and final ratings are frozen and used as inputs for the next season, regardless of any subsequent changes to the model.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Version history
+
+### RAE Ratings for RLCS 2026
+
+**v1.1** — Specified K-Scores event-by-event, with less weight given to EWC and more weight given to events closer to a transfer window.
+*February 8, 2026*
+
+**v1.0** — Updated RAE Ratings for RLCS 2026, adjusting K-Scores and ResultScores. Added incorporation of Swiss Stage results for teams finishing 17th–32nd. Modified preseason rating formula to prevent minor-region deflation.
+*January 19, 2026*

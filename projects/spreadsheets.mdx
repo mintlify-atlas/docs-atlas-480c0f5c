@@ -1,0 +1,74 @@
+---
+title: 'RAE Ratings Spreadsheets — Full Season Data and Odds'
+description: 'Access five seasons of RAE Ratings history: event-by-event team ratings, region ratings, simulation results, and major qualification odds by season.'
+---
+
+The RAE Ratings spreadsheets contain the full historical record of the ratings system — every team's rating after every event, region ratings, event simulation results, and major qualification odds — going back to RLCS 2021-22. Each spreadsheet covers one RLCS season, organized by region and split, and is the primary source of record for ratings data that the rankings page and Matchup Maker draw from.
+
+<Info>
+  The spreadsheets use a lookup table of 10,000 pre-computed values to convert Bo5 win probabilities to Bo1 win probabilities. The [RAE Matchup Maker](/projects/rae-matchup-maker) uses a higher-resolution table of 100,000 values for the same conversion, which produces marginally more precise outputs for matchups near 50%.
+</Info>
+
+## Spreadsheets by season
+
+<CardGroup cols={2}>
+  <Card
+    title="RLCS 2026"
+    icon="table-cells"
+    href="https://docs.google.com/spreadsheets/d/1CQ93vuh9o8jxtY72Yfasz4IZ9EZ7uEDhTqVyoFyTvas/edit?usp=sharing"
+  >
+    Current season. Updated live as events conclude. Includes team ratings by event, region ratings, simulation odds, and major qualification odds.
+  </Card>
+  <Card
+    title="RLCS 2025"
+    icon="table-cells"
+    href="https://docs.google.com/spreadsheets/d/1YpM1AbvYpJArVzom3J1xWWIJq2MU7vyaBGvzoepwAiE/edit?usp=sharing"
+  >
+    Full season data for RLCS 2025, including both splits, major qualification odds, and World Championship simulation results.
+  </Card>
+  <Card
+    title="RLCS 2024"
+    icon="table-cells"
+    href="https://docs.google.com/spreadsheets/d/1jEHAziuWQzXz8aUoUgZbNIzZMnlK196np2KNxX07v8I/edit?usp=sharing"
+  >
+    Full season data for RLCS 2024, the first season to use team-based region rating updates in the model.
+  </Card>
+  <Card
+    title="RLCS 22-23"
+    icon="table-cells"
+    href="https://docs.google.com/spreadsheets/d/1bdQNp3_it6DERPc3wWl0gjc4YKQLGUY7-IiKy1n1gO4/edit"
+  >
+    Historical data for the RLCS 2022-23 season. Parameters are frozen at the values used at season end.
+  </Card>
+  <Card
+    title="RLCS 21-22"
+    icon="table-cells"
+    href="https://docs.google.com/spreadsheets/d/1cLPlRw_10zMkaMaQEtt-2cLWwAau8jqw1Sc0gibItKw/edit"
+  >
+    The earliest season in the RAE dataset. Parameters are frozen at the values used at season end.
+  </Card>
+</CardGroup>
+
+## What each spreadsheet contains
+
+Each season's spreadsheet is organized into tabs covering:
+
+- **Team ratings by event** — the RAE Rating of every tracked team after each event in the season, broken down by region
+- **Region ratings** — how each region's collective rating evolved across the season as international LAN results came in
+- **Simulation odds** — win probability outputs for each event's bracket, derived from running 1,000,000 simulated brackets
+- **Major qualification odds** — the probability of each team qualifying for each major, calculated at the regional level before and during each qualifying Open
+
+<Note>
+  Once a season concludes, all parameters — K-Scores, ResultScores, preseason rating formulas, and region rating inputs — are frozen at their end-of-season values. Subsequent methodology changes to the RAE model do not retroactively alter historical season data.
+</Note>
+
+## Explore further
+
+<CardGroup cols={2}>
+  <Card title="RAE methodology" icon="book-open" href="/rae/methodology">
+    Read the full explanation of how RAE Ratings are calculated, updated after roster moves, and adjusted for regions.
+  </Card>
+  <Card title="RAE Rankings" icon="chart-bar" href="/projects/rae-rankings">
+    See the current global ranking of all active RLCS teams by RAE Rating.
+  </Card>
+</CardGroup>
